@@ -41,7 +41,10 @@
     "ios",
     "android"
   ],
-  "repository": "https://github.com/Eppo-exp/react-native-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eppo-exp/react-native-sdk.git"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/Eppo-exp/react-native-sdk/issues"
