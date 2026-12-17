@@ -16,6 +16,8 @@ yarn
 
 While developing, you can run the [example app](/example/) to test your changes. Any changes you make in your library's JavaScript code will be reflected in the example app without a rebuild. If you change any native code, then you'll need to rebuild the example app.
 
+The example app uses Expo SDK 58. Use Node.js 22.x (22.13.0 or later), 24.x (24.3.0 or later), or 26 or later. Node.js 20 is not supported. `yarn bootstrap` installs the example app dependencies and requires the same Node.js versions.
+
 To start the packager:
 
 ```sh
