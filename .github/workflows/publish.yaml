@@ -1,3 +1,5 @@
+# The trusted publisher for this package on npmjs.com must name this repository and this workflow
+# file, leave the environment blank, and allow `npm publish`.
 name: Publish to NPM
 on:
   release:
@@ -6,22 +8,29 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm trusted publishing (OIDC)
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
       - name: Parse version from tag
         id: version
-        uses: release-kit/semver@v2
+        uses: release-kit/semver@97491c46500b6e758ced599794164a234b8aa08c # v2
 
       - name: Display Release Plan
         if: ${{ !github.event.release.prerelease && !steps.version.outputs.prerelease }}
         run: |
-          echo "Publishing release ${{ steps.version.outputs.full }}"
+          echo "Publishing release $VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.full }}
 
       - name: Display Pre-release Plan
         if: ${{ github.event.release.prerelease && steps.version.outputs.prerelease }}
         run: |
-          echo "Publishing pre-relese ${{ steps.version.outputs.full }}"
+          echo "Publishing pre-release $VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.full }}
 
       - name: Validate inputs
         if: ${{ (github.event.release.prerelease && !steps.version.outputs.prerelease) || (!github.event.release.prerelease && steps.version.outputs.prerelease) }}
@@ -38,20 +47,22 @@ jobs:
       - run: yarn test
       - run: yarn prepack
 
-      - name: Publish Latest
-        uses: JS-DevTools/npm-publish@v3
-        if: ${{ !github.event.release.prerelease && !steps.version.outputs.prerelease }}
+      # CI builds and tests on Node 20. Only `npm publish` needs Node 24: trusted publishing needs
+      # npm >= 11.5.1, and Node 20 ships npm 10.
+      - uses: actions/setup-node@v4
         with:
-          token: ${{ secrets.NPM_TOKEN }}
-          access: public
+          node-version: '24.x'
+
+      # npm authenticates with the workflow's OIDC token. No NPM_TOKEN.
+      - name: Publish Latest
+        if: ${{ !github.event.release.prerelease && !steps.version.outputs.prerelease }}
+        run: npm publish --access public --ignore-scripts
 
       - name: Publish Pre-release
-        uses: JS-DevTools/npm-publish@v3
         if: ${{ github.event.release.prerelease && steps.version.outputs.prerelease }}
-        with:
-          token: ${{ secrets.NPM_TOKEN }}
-          access: public
-          tag: ${{ steps.version.outputs.prerelease }}
+        run: npm publish --access public --ignore-scripts --tag "$PRERELEASE_TAG"
+        env:
+          PRERELEASE_TAG: ${{ steps.version.outputs.prerelease }}
 
       - name: Upload npm debug log
         if: failure()  # This step will run only if the previous steps failed
