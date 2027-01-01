@@ -1,6 +1,6 @@
 {
   "name": "@eppo/react-native-sdk",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "description": "Eppo React Native SDK",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -58,27 +58,35 @@
   "devDependencies": {
     "@evilmartians/lefthook": "^1.13.6",
     "@types/jest": "^30.0.0",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/spark-md5": "^3.0.5",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
-    "@babel/core": "^7.29.16",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
+    "@babel/core": "^7.29.21",
     "@react-native/babel-preset": "0.85.3",
     "@react-native/jest-preset": "0.85.3",
     "eslint": "^8.57.1",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "jest": "^30.5.2",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "react": "19.2.3",
     "react-native": "0.85.3",
-    "react-native-builder-bob": "^0.41.0",
+    "react-native-builder-bob": "^0.43.0",
     "testdouble": "^3.23.0",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "react": "*",
     "react-native": "*"
+  },
+  "resolutions": {
+    "jest/**/@jest/reporters/glob": "^15.0.14",
+    "jest/**/jest-config/glob": "^15.0.14",
+    "jest/**/jest-runtime/glob": "^15.0.14",
+    "jest/**/test-exclude/glob": "^15.0.14",
+    "jest/**/test-exclude/minimatch": "^11.0.25",
+    "react-native-builder-bob/glob": "^15.0.14"
   },
   "engines": {
     "node": ">= 20.0.0"
