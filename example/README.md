@@ -4,6 +4,8 @@ This is an example app demonstrating the [Eppo React Native SDK](https://github.
 
 ## Setup
 
+Use Node.js 22.13 or later. Expo SDK 58 requires it.
+
 1. **Install dependencies**
 
    ```bash
