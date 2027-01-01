@@ -12,7 +12,7 @@ To get started with the project, run `yarn` in the root directory to install the
 yarn
 ```
 
-Use the Node.js version in `.nvmrc`. `yarn` also installs the example app, and Expo SDK 58 needs Node.js 22.13+, 24.3+, or 26+. To work on the SDK only, run `yarn install`. It supports Node.js 20.
+Use the Node.js version in `.nvmrc`. `yarn` also installs the example app, and Expo SDK 58 needs Node.js 22.13+, 24.3+, or 26+. To work on the SDK only, run `yarn install`. It also works on Node.js 20.19.4 or a later 20.x version.
 
 > While it's possible to use [`npm`](https://github.com/npm/cli), the tooling is built around [`yarn`](https://classic.yarnpkg.com/), so you'll have an easier time if you use `yarn` for development.
 
