@@ -80,6 +80,14 @@
     "react": "*",
     "react-native": "*"
   },
+  "resolutions": {
+    "jest/**/@jest/reporters/glob": "^15.0.14",
+    "jest/**/jest-config/glob": "^15.0.14",
+    "jest/**/jest-runtime/glob": "^15.0.14",
+    "jest/**/test-exclude/glob": "^15.0.14",
+    "jest/**/test-exclude/minimatch": "^11.0.25",
+    "react-native-builder-bob/glob": "^15.0.14"
+  },
   "engines": {
     "node": ">= 20.0.0"
   },
